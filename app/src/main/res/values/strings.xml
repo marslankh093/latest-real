@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Realstate</string>
+    <string name="category_homes">Homes</string>
+    <string name="category_plots">Plots</string>
+    <string name="category_commercial">Commercial</string>
+</resources>

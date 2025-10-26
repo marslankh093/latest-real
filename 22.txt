@@ -1,0 +1,79 @@
+package com.clean.aa;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import androidx.appcompat.app.AppCompatActivity;
+import com.clean.aa.databinding.ActivityPostAddBinding;
+import com.google.android.material.tabs.TabLayout;
+public class PostAddActivity extends AppCompatActivity {
+
+    private ActivityPostAddBinding binding;
+    private static final String POST_ADD_TAG = "POST_ADD_TAG";
+    private String category = "Homes";
+    private ArrayAdapter<String> adapterPropertySubcategory;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        binding = ActivityPostAddBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        binding.propertyCategoryTabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                int position = tab.getPosition();
+                if (position == 0) {
+                    category = MyUtils.propertyTypes[0];
+                    binding.propertySubcategoryAct.setAdapter(adapterPropertySubcategory);
+                } else if (position == 1) {
+                    category = MyUtils.propertyTypes[1];
+                    binding.propertySubcategoryAct.setAdapter(adapterPropertySubcategory);
+                } else if (position == 2) {
+                    category = MyUtils.propertyTypes[2];
+                    binding.propertySubcategoryAct.setAdapter(adapterPropertySubcategory);
+                }
+                Log.d(POST_ADD_TAG, "onTabSelected: category: " + category);
+                binding.propertySubcategoryAct.setAdapter(adapterPropertySubcategory);
+            }
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {}
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {}
+        });
+    }
+
+    private void propertyCategoryHomes() {
+        binding.floorsTil.setVisibility(View.VISIBLE);
+        //binding.bedroomsTil.setVisibility(View.VISIBLE);
+        binding.bathRoomsTil.setVisibility(View.VISIBLE);
+
+        adapterPropertySubcategory = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, MyUtils.propertyTypesHomes);
+        binding.propertySubcategoryAct.setAdapter(adapterPropertySubcategory);
+        binding.propertySubcategoryAct.setText("");
+
+
+
+     //   adapterPropertySubcategory = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, MyUtils.propertyTypesHomes);
+    }
+    private void propertyCategoryPlots() {
+        binding.floorsTil.setVisibility(View.VISIBLE);
+        //binding.bedroomsTil.setVisibility(View.VISIBLE);
+        binding.bathRoomsTil.setVisibility(View.VISIBLE);
+        adapterPropertySubcategory = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, MyUtils.propertyTypesPlots);
+        binding.propertySubcategoryAct.setAdapter(adapterPropertySubcategory);
+        binding.propertySubcategoryAct.setText("");
+    }
+
+    private void propertyCategoryCommercial() {
+   /*     binding.floorsTil.setVisibility(View.VISIBLE);
+        binding.bedroomsTil.setVisibility(View.GONE);
+        binding.bathRoomsTil.setVisibility(View.GONE);
+*/
+        adapterPropertySubcategory = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, MyUtils.propertyTypesCommercial);
+        binding.propertySubcategoryAct.setAdapter(adapterPropertySubcategory);
+        binding.propertySubcategoryAct.setText("");
+    }
+
+}

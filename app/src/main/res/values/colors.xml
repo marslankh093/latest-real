@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <color name="black">#3CB379</color>
+    <color name="white">#3CB379</color>
+    <color name="cb_nb_background">#ff3a3434</color>
+    <color name="cb_nb_button">#ff615c5c</color>
+    <color name="dark_gray">#ff9c9c9c</color>
+    <color name="cb_otpColor">#3CB379</color>
+    <color name="cb_otpDisabledColor">#ff7d88b3</color>
+    <color name="grey_lighter">#E0E0E0</color>
+    <color name="grey_light">#9E9E9E</color>
+    <color name="grey_dark">#424242</color>
+    <color name="red">#F44336</color>
+    <color name="red_dark">#D32F2F</color>
+    <color name="blue_light">#03A9F4</color>
+    <color name="blue">#1E88E5</color>
+    <color name="blue_dark">#01579B</color>
+</resources>
